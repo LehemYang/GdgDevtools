@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevFest 2025 - Chrome DevTools MCP Workshop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 背景动画效果 -->
+    <div class="cyber-bg">
+        <div class="grid-lines"></div>
+        <div class="glitch-overlay"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">DevFest<span class="cyber-accent">2025</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">首页</a></li>
+                <li><a href="gdg-devfest.html" class="nav-link">GDG & DevFest</a></li>
+                <li><a href="devtools-mcp.html" class="nav-link">DevTools MCP</a></li>
+                <li><a href="about.html" class="nav-link">关于我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title glitch" data-text="Chrome DevTools MCP">
+                    Chrome DevTools MCP
+                </h1>
+                <p class="hero-subtitle">Google DevFest Workshop 2025</p>
+                <div class="hero-description">
+                    <p>探索下一代开发工具的无限可能</p>
+                    <p class="cyber-text">Unlock the Power of Chrome DevTools with MCP</p>
+                </div>
+                <div class="hero-buttons">
+                    <a href="devtools-mcp.html" class="btn btn-primary">
+                        <span>了解 DevTools MCP</span>
+                        <div class="btn-glow"></div>
+                    </a>
+                    <a href="gdg-devfest.html" class="btn btn-secondary">
+                        <span>关于 DevFest</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 装饰性代码块 -->
+            <div class="code-decoration">
+                <pre><code><span class="code-comment">// Initialize DevTools MCP</span>
+<span class="code-keyword">const</span> <span class="code-var">mcp</span> = <span class="code-keyword">new</span> <span class="code-class">MCPServer</span>({
+  <span class="code-property">name</span>: <span class="code-string">'chrome-devtools'</span>,
+  <span class="code-property">version</span>: <span class="code-string">'2025.1'</span>
+});
+
+<span class="code-keyword">await</span> mcp.<span class="code-method">connect</span>();
+<span class="code-comment">// Ready to debug!</span></code></pre>
+            </div>
+        </section>
+
+        <!-- Workshop 信息 -->
+        <section class="workshop-info">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-bracket">[</span>
+                    Workshop 信息
+                    <span class="title-bracket">]</span>
+                </h2>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <div class="card-icon">🎯</div>
+                        <h3>主题</h3>
+                        <p>Chrome DevTools MCP Server</p>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="card-icon">📅</div>
+                        <h3>活动</h3>
+                        <p>Google DevFest 2025</p>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="card-icon">💻</div>
+                        <h3>类型</h3>
+                        <p>技术 Workshop</p>
+                        <div class="card-glow"></div>
+                    </div>
+                    
+                    <div class="info-card">
+                        <div class="card-icon">🚀</div>
+                        <h3>难度</h3>
+                        <p>中级 - 高级</p>
+                        <div class="card-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特色功能 -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-bracket">[</span>
+                    核心特性
+                    <span class="title-bracket">]</span>
+                </h2>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-number">01</div>
+                        <h3>实时调试</h3>
+                        <p>通过 MCP 协议实现与 Chrome DevTools 的无缝集成，实时调试和监控应用程序</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-number">02</div>
+                        <h3>AI 驱动</h3>
+                        <p>利用 AI 能力自动分析性能问题，提供智能化的优化建议</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-number">03</div>
+                        <h3>自动化测试</h3>
+                        <p>构建强大的自动化测试流程，提升开发效率和代码质量</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-number">04</div>
+                        <h3>性能优化</h3>
+                        <p>深入分析应用性能瓶颈，获取详细的性能指标和优化方案</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快速导航 -->
+        <section class="quick-nav">
+            <div class="container">
+                <h2 class="section-title">
+                    <span class="title-bracket">[</span>
+                    探索更多
+                    <span class="title-bracket">]</span>
+                </h2>
+                
+                <div class="nav-cards">
+                    <a href="gdg-devfest.html" class="nav-card">
+                        <div class="nav-card-content">
+                            <h3>GDG & DevFest</h3>
+                            <p>了解 Google Developer Groups 和 DevFest 活动的历史与意义</p>
+                            <span class="nav-arrow">→</span>
+                        </div>
+                    </a>
+                    
+                    <a href="devtools-mcp.html" class="nav-card">
+                        <div class="nav-card-content">
+                            <h3>DevTools MCP</h3>
+                            <p>深入探索 Chrome DevTools MCP Server 的强大功能</p>
+                            <span class="nav-arrow">→</span>
+                        </div>
+                    </a>
+                    
+                    <a href="about.html" class="nav-card">
+                        <div class="nav-card-content">
+                            <h3>关于 Lehem</h3>
+                            <p>认识本次 Workshop 的参与者和 Vibe Coding 爱好者</p>
+                            <span class="nav-arrow">→</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 DevFest Workshop. Powered by Chrome DevTools MCP</p>
+                </div>
+                <div class="footer-right">
+                    <p>Built with <span class="cyber-accent">❤</span> by Lehem</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

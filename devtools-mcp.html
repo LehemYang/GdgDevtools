@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTools MCP - DevFest 2025</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="pages.css">
+</head>
+<body>
+    <!-- 背景动画效果 -->
+    <div class="cyber-bg">
+        <div class="grid-lines"></div>
+        <div class="glitch-overlay"></div>
+    </div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">DevFest<span class="cyber-accent">2025</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="gdg-devfest.html" class="nav-link">GDG & DevFest</a></li>
+                <li><a href="devtools-mcp.html" class="nav-link active">DevTools MCP</a></li>
+                <li><a href="about.html" class="nav-link">关于我</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main class="main-content page-content">
+        <!-- 页面标题 -->
+        <section class="page-header">
+            <h1 class="page-title glitch" data-text="Chrome DevTools MCP">
+                Chrome DevTools MCP
+            </h1>
+            <p class="page-subtitle">Model Context Protocol for Chrome Developer Tools</p>
+            <div class="header-decoration">
+                <span class="deco-line"></span>
+                <span class="deco-dot"></span>
+                <span class="deco-line"></span>
+            </div>
+        </section>
+
+        <!-- MCP 简介 -->
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-bracket">[</span>
+                        什么是 MCP？
+                        <span class="title-bracket">]</span>
+                    </h2>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-main">
+                        <div class="text-block">
+                            <h3 class="block-title">Model Context Protocol</h3>
+                            <p>
+                                MCP（Model Context Protocol）是一个开放的标准协议，旨在让 AI 模型能够安全、
+                                可控地与外部工具和数据源进行交互。它为 AI 应用提供了一个统一的接口，
+                                使得 AI 能够访问和操作各种开发工具、数据库、API 等资源。
+                            </p>
+                            <p>
+                                通过 MCP，开发者可以构建更强大、更智能的 AI 助手，这些助手不仅能理解自然语言，
+                                还能实际执行任务、查询数据、调试代码等。
+                            </p>
+                        </div>
+
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">MCP 连接示例</span>
+                                <span class="code-lang">TypeScript</span>
+                            </div>
+                            <pre><code><span class="code-comment">// 初始化 MCP 客户端</span>
+<span class="code-keyword">import</span> { <span class="code-class">Client</span> } <span class="code-keyword">from</span> <span class="code-string">'@modelcontextprotocol/sdk/client/index.js'</span>;
+<span class="code-keyword">import</span> { <span class="code-class">StdioClientTransport</span> } <span class="code-keyword">from</span> <span class="code-string">'@modelcontextprotocol/sdk/client/stdio.js'</span>;
+
+<span class="code-comment">// 创建传输层</span>
+<span class="code-keyword">const</span> <span class="code-var">transport</span> = <span class="code-keyword">new</span> <span class="code-class">StdioClientTransport</span>({
+  <span class="code-property">command</span>: <span class="code-string">'npx'</span>,
+  <span class="code-property">args</span>: [<span class="code-string">'-y'</span>, <span class="code-string">'@modelcontextprotocol/server-chrome-devtools'</span>]
+});
+
+<span class="code-comment">// 连接到 MCP 服务器</span>
+<span class="code-keyword">const</span> <span class="code-var">client</span> = <span class="code-keyword">new</span> <span class="code-class">Client</span>({
+  <span class="code-property">name</span>: <span class="code-string">'devtools-client'</span>,
+  <span class="code-property">version</span>: <span class="code-string">'1.0.0'</span>
+}, {
+  <span class="code-property">capabilities</span>: {}
+});
+
+<span class="code-keyword">await</span> client.<span class="code-method">connect</span>(transport);
+<span class="code-comment">// 现在可以使用 DevTools 功能了！</span></code></pre>
+                        </div>
+
+                        <div class="highlight-box">
+                            <div class="highlight-icon">⚡</div>
+                            <div class="highlight-content">
+                                <h4>核心优势</h4>
+                                <p>MCP 提供了标准化的接口，让 AI 模型能够安全、高效地与各种工具集成</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-sidebar">
+                        <div class="info-panel">
+                            <h4 class="panel-title">MCP 特性</h4>
+                            <ul class="feature-list">
+                                <li>
+                                    <span class="feature-icon">✓</span>
+                                    <span>标准化协议</span>
+                                </li>
+                                <li>
+                                    <span class="feature-icon">✓</span>
+                                    <span>安全可控</span>
+                                </li>
+                                <li>
+                                    <span class="feature-icon">✓</span>
+                                    <span>易于扩展</span>
+                                </li>
+                                <li>
+                                    <span class="feature-icon">✓</span>
+                                    <span>跨平台支持</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="info-panel">
+                            <h4 class="panel-title">应用场景</h4>
+                            <div class="scenario-tags">
+                                <span class="scenario-tag">代码调试</span>
+                                <span class="scenario-tag">性能分析</span>
+                                <span class="scenario-tag">自动化测试</span>
+                                <span class="scenario-tag">UI 检查</span>
+                                <span class="scenario-tag">网络监控</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chrome DevTools MCP -->
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-bracket">[</span>
+                        Chrome DevTools MCP Server
+                        <span class="title-bracket">]</span>
+                    </h2>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-full">
+                        <div class="text-block">
+                            <h3 class="block-title">强大的浏览器自动化工具</h3>
+                            <p>
+                                Chrome DevTools MCP Server 是一个基于 MCP 协议的服务器实现，
+                                它将 Chrome 浏览器的开发者工具功能暴露给 AI 模型。通过这个服务器，
+                                AI 助手可以像人类开发者一样操作浏览器、调试网页、分析性能等。
+                            </p>
+                            <p>
+                                这个工具特别适合用于自动化测试、性能优化、UI 调试等场景。
+                                AI 可以自动发现问题、提供修复建议，甚至直接修改代码。
+                            </p>
+                        </div>
+
+                        <div class="capabilities-grid">
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">🌐</span>
+                                    <h4>页面操作</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>导航到任意 URL</li>
+                                    <li>点击元素和填写表单</li>
+                                    <li>截图和快照</li>
+                                    <li>执行 JavaScript 代码</li>
+                                </ul>
+                            </div>
+
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">🔍</span>
+                                    <h4>元素检查</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>查看 DOM 结构</li>
+                                    <li>检查元素样式</li>
+                                    <li>分析可访问性</li>
+                                    <li>查找特定元素</li>
+                                </ul>
+                            </div>
+
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">📊</span>
+                                    <h4>性能分析</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>记录性能追踪</li>
+                                    <li>分析加载时间</li>
+                                    <li>检测性能瓶颈</li>
+                                    <li>Core Web Vitals</li>
+                                </ul>
+                            </div>
+
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">🐛</span>
+                                    <h4>调试功能</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>查看控制台日志</li>
+                                    <li>监控网络请求</li>
+                                    <li>设置断点</li>
+                                    <li>错误追踪</li>
+                                </ul>
+                            </div>
+
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">🎨</span>
+                                    <h4>样式调试</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>实时修改 CSS</li>
+                                    <li>查看计算样式</li>
+                                    <li>响应式设计测试</li>
+                                    <li>颜色选择器</li>
+                                </ul>
+                            </div>
+
+                            <div class="capability-card">
+                                <div class="capability-header">
+                                    <span class="capability-icon">🔧</span>
+                                    <h4>设备模拟</h4>
+                                </div>
+                                <ul class="capability-list">
+                                    <li>模拟移动设备</li>
+                                    <li>网络节流</li>
+                                    <li>CPU 节流</li>
+                                    <li>离线模式</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="workflow-section">
+                            <h3 class="block-title">典型工作流程</h3>
+                            <div class="workflow-steps">
+                                <div class="workflow-step">
+                                    <div class="step-number">01</div>
+                                    <div class="step-content">
+                                        <h4>启动浏览器</h4>
+                                        <p>AI 通过 MCP 连接到 Chrome 浏览器</p>
+                                    </div>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <div class="step-number">02</div>
+                                    <div class="step-content">
+                                        <h4>导航和交互</h4>
+                                        <p>访问网页并执行用户操作</p>
+                                    </div>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <div class="step-number">03</div>
+                                    <div class="step-content">
+                                        <h4>分析和诊断</h4>
+                                        <p>收集性能数据和错误信息</p>
+                                    </div>
+                                </div>
+                                <div class="workflow-arrow">→</div>
+                                <div class="workflow-step">
+                                    <div class="step-number">04</div>
+                                    <div class="step-content">
+                                        <h4>提供建议</h4>
+                                        <p>AI 分析问题并给出优化方案</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span class="code-title">使用 DevTools MCP 进行性能分析</span>
+                                <span class="code-lang">JavaScript</span>
+                            </div>
+                            <pre><code><span class="code-comment">// 通过 AI 助手使用 DevTools MCP</span>
+<span class="code-comment">// 1. 导航到目标网页</span>
+<span class="code-keyword">await</span> devtools.<span class="code-method">navigate</span>(<span class="code-string">'https://example.com'</span>);
+
+<span class="code-comment">// 2. 开始性能追踪</span>
+<span class="code-keyword">await</span> devtools.<span class="code-method">startPerformanceTrace</span>({ 
+  <span class="code-property">reload</span>: <span class="code-keyword">true</span> 
+});
+
+<span class="code-comment">// 3. 等待页面加载完成</span>
+<span class="code-keyword">await</span> devtools.<span class="code-method">waitForLoad</span>();
+
+<span class="code-comment">// 4. 停止追踪并获取结果</span>
+<span class="code-keyword">const</span> <span class="code-var">trace</span> = <span class="code-keyword">await</span> devtools.<span class="code-method">stopPerformanceTrace</span>();
+
+<span class="code-comment">// 5. AI 分析性能数据</span>
+<span class="code-keyword">const</span> <span class="code-var">insights</span> = <span class="code-keyword">await</span> ai.<span class="code-method">analyzePerformance</span>(trace);
+console.<span class="code-method">log</span>(insights.<span class="code-property">suggestions</span>);
+
+<span class="code-comment">// 输出：</span>
+<span class="code-comment">// - 优化图片大小可提升 30% 加载速度</span>
+<span class="code-comment">// - 建议使用 lazy loading</span>
+<span class="code-comment">// - 检测到未使用的 CSS 代码</span></code></pre>
+                        </div>
+
+                        <div class="use-cases">
+                            <h3 class="block-title">实际应用案例</h3>
+                            <div class="use-case-grid">
+                                <div class="use-case-item">
+                                    <div class="use-case-number">案例 1</div>
+                                    <h4>自动化 UI 测试</h4>
+                                    <p>
+                                        使用 AI 自动遍历网站的所有页面，检查布局问题、
+                                        断链、控制台错误等。AI 可以生成详细的测试报告，
+                                        并提供修复建议。
+                                    </p>
+                                </div>
+
+                                <div class="use-case-item">
+                                    <div class="use-case-number">案例 2</div>
+                                    <h4>性能优化顾问</h4>
+                                    <p>
+                                        AI 分析网站的性能指标，识别瓶颈（如大型图片、
+                                        阻塞脚本、慢速 API 调用），并提供具体的优化步骤，
+                                        甚至可以自动生成优化后的代码。
+                                    </p>
+                                </div>
+
+                                <div class="use-case-item">
+                                    <div class="use-case-number">案例 3</div>
+                                    <h4>可访问性审计</h4>
+                                    <p>
+                                        自动检查网站的可访问性问题，如缺失的 alt 文本、
+                                        对比度不足、键盘导航问题等。AI 会提供符合 WCAG 
+                                        标准的修复方案。
+                                    </p>
+                                </div>
+
+                                <div class="use-case-item">
+                                    <div class="use-case-number">案例 4</div>
+                                    <h4>跨浏览器测试</h4>
+                                    <p>
+                                        在不同的浏览器和设备上测试网站，自动发现兼容性问题。
+                                        AI 可以识别特定浏览器的 bug，并提供 polyfill 或
+                                        替代方案。
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cta-box">
+                            <h3>开始使用 Chrome DevTools MCP</h3>
+                            <p>立即体验 AI 驱动的浏览器自动化和调试</p>
+                            <div class="cta-buttons">
+                                <a href="https://github.com/modelcontextprotocol/servers/tree/main/src/chrome-devtools" target="_blank" class="btn btn-primary">
+                                    <span>GitHub 仓库</span>
+                                    <div class="btn-glow"></div>
+                                </a>
+                                <a href="https://modelcontextprotocol.io" target="_blank" class="btn btn-secondary">
+                                    <span>MCP 文档</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技术架构 -->
+        <section class="content-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <span class="title-bracket">[</span>
+                        技术架构
+                        <span class="title-bracket">]</span>
+                    </h2>
+                </div>
+
+                <div class="architecture-diagram">
+                    <div class="arch-layer">
+                        <div class="arch-box">
+                            <h4>AI 模型层</h4>
+                            <p>Claude, GPT, Gemini 等</p>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">↓</div>
+                    <div class="arch-layer">
+                        <div class="arch-box">
+                            <h4>MCP 客户端</h4>
+                            <p>标准化的协议接口</p>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">↓</div>
+                    <div class="arch-layer">
+                        <div class="arch-box">
+                            <h4>DevTools MCP Server</h4>
+                            <p>Chrome DevTools 协议封装</p>
+                        </div>
+                    </div>
+                    <div class="arch-arrow">↓</div>
+                    <div class="arch-layer">
+                        <div class="arch-box">
+                            <h4>Chrome 浏览器</h4>
+                            <p>实际的浏览器实例</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>&copy; 2025 DevFest Workshop. Powered by Chrome DevTools MCP</p>
+                </div>
+                <div class="footer-right">
+                    <p>Built with <span class="cyber-accent">❤</span> by Lehem</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
